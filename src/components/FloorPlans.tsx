@@ -81,22 +81,24 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { Button } from "./ui/button";
 import { CircleDashed, CircleEllipsis } from "lucide-react";
+import Link from "next/link";
+import { EDITION_YEAR } from "@/lib/edition";
 
 function FloorPlans({
   floorPlansList,
 }: {
   floorPlansList: FloorPlanData2024[];
 }) {
-  const currentYear = new Date().getFullYear();
+  //only this edition's plans; earlier years' plans show under Past Events
   const sortedFloorPlansList = floorPlansList
     .sort((a: any, b: any) => a.id - b.id)
     .filter((plan) =>
       Array.isArray(plan.sourceYears)
         ? plan.sourceYears.some(
-            (year) => year.year === currentYear || year.year === currentYear - 1
+            (year) => year.year === EDITION_YEAR && Boolean(year.src)
           )
         : false
-    ); //filter to current year or previous year as fallback
+    );
 
   const [currentFloorPlanIndex, setCurrentFloorPlanIndex] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
@@ -121,6 +123,27 @@ function FloorPlans({
   };
 
   const currentFloorPlan = sortedFloorPlansList[currentFloorPlanIndex];
+
+  if (!currentFloorPlan) {
+    return (
+      <section className="py-16 h-fit px-4 bg-[url('../../public/gallery-section-bg.png')] bg-cover bg-fixed bg-top">
+        <div className="flex flex-col gap-8 items-center justify-center w-full h-fit">
+          <p className="text-black/70 font-rubik text-sm lg:text-lg text-center p-4 rounded-xl bg-slate-100">
+            <span className="font-bold">NB: </span>
+            The {EDITION_YEAR} floor plans will be published soon. Floor plans
+            from previous years are under{" "}
+            <Link
+              href="/past-presentations"
+              className="font-semibold text-expoBlue underline hover:text-expoOrange"
+            >
+              Past Events
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="py-16 h-fit px-4 bg-[url('../../public/gallery-section-bg.png')] bg-cover bg-fixed bg-top">
@@ -157,7 +180,7 @@ function FloorPlans({
                   <Image
                     src={
                       currentFloorPlan.sourceYears?.find(
-                        (year) => year.year === currentYear
+                        (year) => year.year === EDITION_YEAR
                       )?.src as string
                     }
                     alt={currentFloorPlan.alt as string}

@@ -3,6 +3,7 @@ import { Speaker } from "@/lib/getEventSpeakers";
 import { getAvatarColor, getInitials } from "@/lib/avatar";
 import Image from "next/image";
 import Link from "next/link";
+import { EDITION_YEAR } from "@/lib/edition";
 
 function SpeakerPhoto({ speaker }: { speaker: Speaker }) {
   if (speaker.photoUrl) {
@@ -32,6 +33,11 @@ function Speakers({ speakersList }: { speakersList: Speaker[] }) {
   return (
     <section className="h-full w-full bg-white">
       <div className="flex flex-wrap gap-8 items-start justify-center w-full xl:w-[80%] h-full mx-auto py-16">
+        {speakersList.length === 0 && (
+          <p className="text-black/70 font-rubik text-sm lg:text-lg text-center p-4 rounded-xl bg-slate-100">
+            Speakers for the {EDITION_YEAR} Conference will be announced soon.
+          </p>
+        )}
         {speakersList.map((speaker) => (
           <div
             key={speaker.id}

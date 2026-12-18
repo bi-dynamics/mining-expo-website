@@ -26,22 +26,22 @@ export const metadata: Metadata = {
     default: "MINING EXPO Namibia",
   },
   description:
-    "Mining Expo & Conference 2026 in Windhoek, Namibia. Located at Windhoek Show Grounds - Public Entry is Free. Stay Connected by Downloading our Mobile Application",
+    "Mining Expo & Conference 2027 in Windhoek, Namibia. Located at Windhoek Show Grounds - Public Entry is Free. Stay Connected by Downloading our Mobile Application",
   openGraph: {
     type: "website",
     url: "https://miningexponamibia.com/",
-    title: "Mining Expo & Conference Namibia 2024",
+    title: "Mining Expo & Conference Namibia 2027",
     description:
-      "Mining Expo & Conference 2026 in Windhoek, Namibia. Located at Windhoek Show Grounds - Public Entry is Free. Stay Connected by Downloading our Mobile Application",
+      "Mining Expo & Conference 2027 in Windhoek, Namibia. Located at Windhoek Show Grounds - Public Entry is Free. Stay Connected by Downloading our Mobile Application",
     siteName: "Mining Expo & Conference Namibia",
   },
   twitter: {
     card: "summary",
-    title: "Mining Expo & Conference Namibia 2024",
+    title: "Mining Expo & Conference Namibia 2027",
     images:
       "https://firebasestorage.googleapis.com/v0/b/mining-expo-bc804.appspot.com/o/img%2Fwebsite_media%2FExpo-logo1.jpg?alt=media&token=14132796-0eb1-49a8-8d06-3bc81720d78c",
     description:
-      "Mining Expo & Conference 2026 in Windhoek, Namibia. Located at Windhoek Show Grounds - Public Entry is Free. Stay Connected by Downloading our Mobile Application",
+      "Mining Expo & Conference 2027 in Windhoek, Namibia. Located at Windhoek Show Grounds - Public Entry is Free. Stay Connected by Downloading our Mobile Application",
   },
 };
 

@@ -1,8 +1,11 @@
+import { EDITION_YEAR } from "./edition";
 import { fetchEventApi } from "./eventApi";
 
 /** Sessions in this track belong to the main event (expo) schedule; every
- *  other track belongs to the conference programme. */
-const EXPO_TRACK_NAME = "2026 Expo Programme";
+ *  other track belongs to the conference programme. The platform called it
+ *  "2026 Expo Programme" in 2026; check the name when a new edition's event
+ *  is set up. */
+const EXPO_TRACK_NAME = `${EDITION_YEAR} Expo Programme`;
 
 export interface ScheduleSpeaker {
   id: string;

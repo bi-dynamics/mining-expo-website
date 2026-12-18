@@ -3,6 +3,7 @@ import PageBanner from "@/components/PageBanner";
 import { Download } from "lucide-react";
 import Link from "next/link";
 import clsx from "clsx";
+import { EDITION_YEAR } from "@/lib/edition";
 
 interface Presentation {
   file: string;
@@ -16,122 +17,34 @@ interface PresentationSection {
   presentations: Presentation[];
 }
 
-const sections: PresentationSection[] = [
-  {
-    title: "Mining Conference",
-    presentations: [
-      {
-        file: "/Past-Presentations/2026/Leading-through-Change-Riaan-Burger.pdf",
-        alt: "Tough as a Diamond: Leading through Change - Riaan Burger",
-      },
-      {
-        file: "/Past-Presentations/2026/Creating-Lasting-Value-Through-B2Golds-Otjikoto-Gold-Mine-John-Roos.pdf",
-        alt: "Creating Lasting Value Through B2Gold's Otjikoto Gold Mine - John Roos",
-      },
-      {
-        file: "/Past-Presentations/2026/Delivering-Investment-Jobs-and-Regional-Growth-through-the-Tumas-Uranium-Project-Zebra-Kasete.pdf",
-        alt: "Delivering Investment, Jobs and Regional Growth Through the Tumas Uranium Project - Zebra Kasete",
-      },
-      {
-        file: "/Past-Presentations/2026/The-ProLith-Project-Innovating-Lithium-Extraction-in-Namibia-Timothy-Marais.pdf",
-        alt: "The ProLith Project: Innovating Lithium Extraction in Namibia - Timothy Marais",
-      },
-      {
-        file: "/Past-Presentations/2026/Reflections-on-Minings-Commitments-and-the-Path-Forward-Fabian-Shaanika.pdf",
-        alt: "Reflections on Mining's Commitments and the Path Forward - Fabian Shaanika",
-      },
-      {
-        file: "/Past-Presentations/2026/Conference-Context-on-Minings-Commitments-One-Year-on-from-NamPPF-George-Botshiwe.pdf",
-        alt: "Conference Context on Mining's Commitments One Year on from NamPPF - George Botshiwe",
-      },
-      {
-        file: "/Past-Presentations/2026/Appian-in-Namibia-Creating-Opportunities.pdf",
-        alt: "Appian in Namibia: Creating Opportunities with Rosh Pinah Zinc, Omitiomire Copper and beyond",
-      },
-      {
-        file: "/Past-Presentations/2026/Marine-Phosphate-Mining-A-Strategic-Opportunity-Mike-Woodborne-and-Chris-Jordinson.pdf",
-        alt: "Marine Phosphate Mining: A Strategic Opportunity for Namibia's Next Phase of Economic Growth - Mike Woodborne and Chris Jordinson",
-      },
-    ],
-  },
-  {
-    title: "Health & Safety Conference",
-    presentations: [
-      {
-        file: "/Past-Presentations/2026/Legal-Compliance-Safety-Accountability-and-Leadership-in-Namibian-Mining-Zeka-Alberto.pdf",
-        alt: "Legal Compliance: Safety, Accountability and Leadership in Namibian Mining - Zeka Alberto",
-      },
-      {
-        file: "/Past-Presentations/2026/Legal-Compliance-A-Regulators-View-Presley-Kamuvi.pdf",
-        alt: "Legal Compliance: A Regulator's View - Presley Kamuvi",
-      },
-      {
-        file: "/Past-Presentations/2026/Leadership-Development-for-Health-and-Safety-Rudzani-Petrus-Mulaudzi.pdf",
-        alt: "Leadership Development for Health & Safety - Rudzani Petrus Mulaudzi",
-      },
-      {
-        file: "/Past-Presentations/2026/The-Debmarine-Namibia-Safety-Maturity-Journey-Charlotte-Maenge-Shipiki-Kali.pdf",
-        alt: "The Debmarine Namibia Safety Maturity Journey - Charlotte Maenge Shipiki-Kali",
-      },
-      {
-        file: "/Past-Presentations/2026/Contractor-Leadership-at-the-Interface-of-Change-Management-Jacklyn-Mwenze.pdf",
-        alt: "Contractor Leadership at the Interface of Change Management - Jacklyn Mwenze",
-      },
-    ],
-  },
-  {
-    // Pitches are listed in the order they were given at the pitch challenge,
-    // which is the order the source files are numbered in.
-    title: "NamXplor",
-    presentations: [
-      {
-        file: "/Past-Presentations/2026/Kaoko-Copper-Belt-Project-Serval-Resources.pdf",
-        alt: "Kaoko Copper Belt Project: Unlocking the Potential of the Kaoko Belt - Serval Resources",
-      },
-      {
-        file: "/Past-Presentations/2026/Okotjize-Project-Theresia-Aochamus.pdf",
-        alt: "Okotjize Project: EPL 8097 & EPL 7327 - Dr. Theresia J. Aochamus",
-      },
-      {
-        file: "/Past-Presentations/2026/Mickal-Critical-Discovery-Minerals-Project-Mickal-Tjituka.pdf",
-        alt: "Mickal / Critical Discovery Minerals Project: Uranium, Copper, Gold, Lead and Graphite - Mickal Tjituka",
-      },
-      {
-        file: "/Past-Presentations/2026/Damara-Gold-Project-Simed-Trading.pdf",
-        alt: "Damara Gold Project: Untested Gold & REE Targets in the Damara Belt - Simed Trading CC",
-      },
-      {
-        file: "/Past-Presentations/2026/Okanjande-Graphite-Project.pdf",
-        alt: "Okanjande Graphite Project",
-      },
-      {
-        file: "/Past-Presentations/2026/ABMOGN-Exploration-EPL-9921-Uranium-Exploration-Given-Shipahu.pdf",
-        alt: "ABMOGN Exploration, EPL 9921: Uranium Exploration Investment Opportunity - Given Shipahu",
-      },
-      {
-        file: "/Past-Presentations/2026/Otjimbingwe-Project-Copper-and-Gold-Exploration-Naomi-Kefas.pdf",
-        alt: "Otjimbingwe Project, EPL 10571: Copper & Gold Exploration Opportunity - Naomi N. Kefas",
-      },
-      {
-        file: "/Past-Presentations/2026/Coastal-Clay-Project-Lavrenty-Repin.pdf",
-        alt: "Coastal Clay Project: A Clay-Based Manufacturing Enterprise - Lavrenty Repin",
-      },
-      {
-        file: "/Past-Presentations/2026/Henties-Bay-Industrial-Salt-Project-Kaunalenga-Avia.pdf",
-        alt: "Henties Bay Industrial Salt Project - Kaunalenga Kristof Tangeni Avia",
-      },
-    ],
-  },
-];
+/** The current edition's presentations, by programme section, e.g.
+ *  { title: "Mining Conference", presentations: [{ file, alt }] }. Put the
+ *  PDFs in public/Past-Presentations/<year>/ from the start: when the year
+ *  rolls over, its sections move to Past Events without moving any files. */
+const sections: PresentationSection[] = [];
 
 const PresentationsPage = () => {
   return (
     <div className="flex flex-col  w-full h-full">
-      <PageBanner title="2026 Presentations" />
+      <PageBanner title={`${EDITION_YEAR} Presentations`} />
       <div className="py-16 gap-16 flex items-center justify-center flex-col w-[90%] lg:w-[60%]  mx-auto">
         <h2 className="text-xl md:text-5xl font-poppins font-bold text-black text-center">
-          2026 Conference Presentations
+          {EDITION_YEAR} Conference Presentations
         </h2>
+
+        {sections.length === 0 && (
+          <p className="text-sm lg:text-lg text-center text-black/60 font-rubik border border-dashed border-black/20 rounded-xl p-6">
+            The {EDITION_YEAR} conference presentations will be published here
+            after the conference. Presentations from previous years are under{" "}
+            <Link
+              href="/past-presentations"
+              className="font-semibold text-expoBlue underline hover:text-expoOrange"
+            >
+              Past Events
+            </Link>
+            .
+          </p>
+        )}
 
         {sections.map((section) => (
           <section key={section.title} className="w-full flex flex-col gap-6">

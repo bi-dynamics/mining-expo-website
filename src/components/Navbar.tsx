@@ -18,17 +18,18 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
 import React from "react";
+import { EDITION_DAYS, EDITION_YEAR } from "@/lib/edition";
 
 const conference: { title: string; href: string; description: string }[] = [
   {
     title: "Programme",
     href: "/conference-programme",
-    description: "Conference programme information for 2026.",
+    description: `Conference programme information for ${EDITION_YEAR}.`,
   },
   {
     title: "Presentations",
     href: "/conference-programme/presentations",
-    description: "Conference presentations for 2026.",
+    description: `Conference presentations for ${EDITION_YEAR}.`,
   },
   {
     title: "Registration",
@@ -61,8 +62,6 @@ const marketing_opportunities: {
   },
 ];
 
-const previousYear = new Date().getFullYear() - 1;
-
 const past_events: {
   title: string;
   href: string;
@@ -71,7 +70,7 @@ const past_events: {
   {
     title: "Past Presentations",
     href: "/past-presentations",
-    description: `Timeline of presentations from 2013 to ${previousYear}`,
+    description: `Timeline of presentations from 2013 to ${EDITION_YEAR - 1}`,
   },
 ];
 
@@ -133,30 +132,21 @@ const Navbar = () => {
                           href="/main-event-programme"
                         >
                           <div className="mb-2 mt-4 text-black text-lg font-medium">
-                            Main Event Program 2026
+                            Main Event Program {EDITION_YEAR}
                           </div>
                           {/* <p className="text-sm leading-tight text-muted-foreground">
                             Main event schedule for August 5 - 7, 2025.
                           </p> */}
                           <div className="h-fit w-full flex flex-col gap-2">
-                            <p className="flex flex-col text-xs leading-tight text-muted-foreground font-light">
-                              <span className="font-semibold">
-                                Tuesday, 4 August 2026
-                              </span>
-                              07h30 - 19h00
-                            </p>
-                            <p className="flex flex-col text-xs leading-tight text-muted-foreground font-light">
-                              <span className="font-semibold">
-                                Wednesday, 5 August 2026
-                              </span>
-                              12h00 - 19h00
-                            </p>
-                            <p className="flex flex-col text-xs leading-tight text-muted-foreground font-light">
-                              <span className="font-semibold">
-                                Thursday, 6 August 2026
-                              </span>
-                              08h00 - 17h30
-                            </p>
+                            {EDITION_DAYS.map((day) => (
+                              <p
+                                key={day.date}
+                                className="flex flex-col text-xs leading-tight text-muted-foreground font-light"
+                              >
+                                <span className="font-semibold">{day.date}</span>
+                                {day.hours}
+                              </p>
+                            ))}
                           </div>
                         </a>
                       </NavigationMenuLink>
@@ -171,14 +161,14 @@ const Navbar = () => {
                       href="/main-event-programme/floor-plans"
                       title="Floor Plans"
                     >
-                      Floor plans for 2026 venues.
+                      Floor plans for {EDITION_YEAR} venues.
                     </ListItem>
 
                     <ListItem
                       href="/main-event-programme/exhibitors"
                       title="Exhibitors"
                     >
-                      Exhibitors for 2026
+                      Exhibitors for {EDITION_YEAR}
                     </ListItem>
                   </ul>
                 </NavigationMenuContent>

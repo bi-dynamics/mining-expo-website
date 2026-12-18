@@ -18,8 +18,12 @@ interface ApiExhibitor {
   category: string | null;
 }
 
-export async function getEventExhibitors(): Promise<Exhibitor[]> {
-  const body = await fetchEventApi<{ data: ApiExhibitor[] }>("/exhibitors");
+/** Exhibitors of an edition on the event platform, the current one by default. */
+export async function getEventExhibitors(edition?: number): Promise<Exhibitor[]> {
+  const body = await fetchEventApi<{ data: ApiExhibitor[] }>(
+    "/exhibitors",
+    edition
+  );
   return (body?.data ?? [])
     .map((raw) => ({
       id: raw.id,
