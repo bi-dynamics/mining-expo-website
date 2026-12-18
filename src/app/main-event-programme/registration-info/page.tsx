@@ -24,7 +24,7 @@ const boothPackages = [
   {
     title:
       "Chamber Members: Class D & Associate Members and Namibian Companies",
-    price: "N$ 35,133.44",
+    price: "N$ 36,890.11",
     priceNB: "per 9m\u00B2 (3m x 3m) booth - Exclusive of VAT",
     features: [
       {
@@ -36,7 +36,7 @@ const boothPackages = [
   },
   {
     title: "Chamber Member Class A, B & C",
-    price: "N$ 36,658.69",
+    price: "N$ 38,491.62",
     priceNB: "per 9m\u00B2 (3m x 3m) booth - Exclusive of VAT",
     features: [
       {
@@ -48,7 +48,7 @@ const boothPackages = [
   },
   {
     title: "SADC Member States",
-    price: "N$ 62,889.75",
+    price: "N$ 66,034.24",
     priceNB: "per 9m\u00B2 (3m x 3m) booth - Exclusive of VAT",
     features: [
       {
@@ -60,7 +60,7 @@ const boothPackages = [
   },
   {
     title: "International Companies",
-    price: "N$ 104,816.25",
+    price: "N$ 110,057.10",
     priceNB: "per 9m\u00B2 (3m x 3m) booth - Exclusive of VAT",
     features: [
       {
@@ -86,7 +86,7 @@ const RegistrationInfoPage = () => {
             registration
           </h3>
           <p className="text-black/70 font-semibold font-rubik text-sm lg:text-lg text-center p-4 bg-slate-100 rounded-xl">
-            Payment due date: 25 July 2026 <br />
+            Payment due date: 30 June 2027 <br />
             <span className="font-semibold text-red-500">
               Stands will only be erected upon receipt of 100% payment.
             </span>
@@ -125,13 +125,13 @@ const RegistrationInfoPage = () => {
                 <br />
                 Friday,{" "}
                 <span className="font-bold text-black/80">
-                  07 August 2026
+                  06 August 2027
                 </span>{" "}
                 - Gates and Halls will open for Exhibitors at 07h00 Halls will
                 close at 17h00. <br />
                 <br /> Saturday,{" "}
                 <span className="font-bold text-black/80">
-                  08 August 2026
+                  07 August 2027
                 </span>{" "}
                 - Gates and Halls will open for Exhibitors at 08h30 Halls will
                 close at 13h00.
@@ -179,12 +179,12 @@ const RegistrationInfoPage = () => {
                 following cancellation charges shall apply:
                 <br />
                 <span className="font-bold text-red-500">
-                  03 June – 03 July 2026
+                  02 June – 02 July 2027
                 </span>{" "}
                 = 50% of total stand fee.
                 <br />
                 <span className="font-bold text-red-500">
-                  04 July – 04 August 2026 to the start of the fair
+                  03 July – 03 August 2027 to the start of the fair
                 </span>{" "}
                 = 100% of total stand rent.
                 <br />A{" "}

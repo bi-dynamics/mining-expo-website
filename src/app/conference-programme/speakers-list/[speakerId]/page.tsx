@@ -6,6 +6,7 @@ import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { EDITION_YEAR } from "@/lib/edition";
 
 interface SpeakerPageProps {
   params: { speakerId: string };
@@ -18,7 +19,7 @@ export async function generateMetadata({
   return {
     title: speaker?.name ?? "Speaker",
     description: speaker
-      ? `${speaker.name} — speaker at the Mining Expo & Conference 2026.`
+      ? `${speaker.name} — speaker at the Mining Expo & Conference ${EDITION_YEAR}.`
       : undefined,
   };
 }

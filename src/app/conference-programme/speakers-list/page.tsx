@@ -3,11 +3,11 @@ import { Metadata } from "next";
 import PageBanner from "@/components/PageBanner";
 import SpeakerCardSkeleton from "@/components/SpeakerCardSkeleton";
 import { SpeakersListWithSuspense } from "@/components/SpeakersWithSuspense";
+import { EDITION_YEAR } from "@/lib/edition";
 
 export const metadata: Metadata = {
   title: "Speakers",
-  description:
-    "Meet the speakers attending the Mining Expo & Conference 2026 at the Windhoek Show Grounds.",
+  description: `Meet the speakers attending the Mining Expo & Conference ${EDITION_YEAR} at the Windhoek Show Grounds.`,
   openGraph: {
     images: [{ url: "../../opengraph-image.jpg" }],
   },

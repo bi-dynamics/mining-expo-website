@@ -22,6 +22,7 @@ import "swiper/css/autoplay";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "./ui/hover-card";
 import { useRef, useState } from "react";
 import { X } from "lucide-react";
+import { EDITION_YEAR } from "@/lib/edition";
 
 function Exhibitors({ exhibitorsList }: { exhibitorsList: Exhibitor[] }) {
   const swiperBoundaryRef = useRef(null);
@@ -42,11 +43,11 @@ function Exhibitors({ exhibitorsList }: { exhibitorsList: Exhibitor[] }) {
         </p> */}
         <div className="h-fit w-full rounded-md flex flex-col gap-8">
           <h3 className="text-xl text-center  lg:text-4xl font-poppins font-bold text-expoBlue ">
-            2026 Exhibitors
+            {EDITION_YEAR} Exhibitors
           </h3>
           {exhibitorsList.length === 0 && (
             <p className="text-black/70 font-rubik text-sm lg:text-lg text-left p-4 rounded-xl bg-slate-100">
-              No exhibitors found.
+              The {EDITION_YEAR} exhibitors will be published soon.
             </p>
           )}
 

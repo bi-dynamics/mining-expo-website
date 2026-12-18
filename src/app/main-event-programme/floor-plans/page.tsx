@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import PageBanner from "@/components/PageBanner";
 import { FloorPlansWithSuspense } from "@/components/FloorPlansWithSuspense";
 import FloorPlanSkeleton from "@/components/FloorPlanSkeleton";
+import { EDITION_YEAR } from "@/lib/edition";
 
 // Floor plans come from Firestore via the Firebase SDK, not fetch(), so this
 // route has no other revalidation signal and would otherwise be prerendered
@@ -12,12 +13,10 @@ export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Floor Plans",
-  description:
-    "View floor plans for all venues of the 2024 Mining Expo & Conference.",
+  description: `View floor plans for all venues of the ${EDITION_YEAR} Mining Expo & Conference.`,
   openGraph: {
     images: [{ url: "../../opengraph-image.jpg" }],
-    description:
-      "View floor plans for all venues of the 2024 Mining Expo & Conference.",
+    description: `View floor plans for all venues of the ${EDITION_YEAR} Mining Expo & Conference.`,
   },
 };
 

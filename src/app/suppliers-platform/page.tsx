@@ -1,8 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
 import PageBanner from "@/components/PageBanner";
-import suppliersPlatform from "../../../public/SUPPLIER-PLATFORM-2025.webp";
-import Image from "next/image";
 
 export const metadata: Metadata = {
   title: `Supplier's Platform`,
@@ -40,14 +38,6 @@ const SuppliersPlatformPage = () => {
             allocated, the event organisers will advertise the programme on
             their marketing channels.
           </p>
-        </div>
-
-        <div className="relative w-full h-full">
-          <Image
-            src={suppliersPlatform}
-            alt="Suppliers Platform"
-            className="block h-full w-dvw relative right-[4dvw] object-contain rounded-xl"
-          />
         </div>
       </div>
     </div>

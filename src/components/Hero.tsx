@@ -1,12 +1,13 @@
 "use client";
 import Image from "next/image";
 import React from "react";
-import heroLogo from "../../public/hero-logo-2026.png";
+import heroLogo from "../../public/hero-logo-2027.png";
 import { Icon } from "@iconify/react";
 import { Button } from "./ui/button";
 import Link from "next/link";
 import CountDownTimer from "./CountDownTimer";
 import rmbSponsorLogo from "../../public/RMB_SPONSOR_LOGO_resize.webp";
+import { EDITION_DAYS } from "@/lib/edition";
 
 export default function Hero() {
   return (
@@ -60,24 +61,18 @@ export default function Hero() {
                   </span>
                 </div>
                 <div className="flex flex-col items-start justify-center gap-2 md:text-base">
-                  <div className="flex flex-col items-start justify-center ">
-                    <span className="font-medium md:text-xl">
-                      Tuesday, 4 August 2026
-                    </span>
-                    07h30 - 19h00
-                  </div>
-                  <div className="flex flex-col items-start justify-center">
-                    <span className="font-medium md:text-xl">
-                      Wednesday, 5 August 2026
-                    </span>
-                    12h00 - 19h00
-                  </div>
-                  <div className="flex flex-col items-start justify-center">
-                    <span className="font-medium md:text-xl">
-                      Thursday, 6 August 2026 (Final Day)
-                    </span>
-                    08h00 - 17h30
-                  </div>
+                  {EDITION_DAYS.map((day) => (
+                    <div
+                      key={day.date}
+                      className="flex flex-col items-start justify-center"
+                    >
+                      <span className="font-medium md:text-xl">
+                        {day.date}
+                        {day.finalDay && " (Final Day)"}
+                      </span>
+                      {day.hours}
+                    </div>
+                  ))}
                 </div>
               </h3>
               <h3 className="flex items-center justify-center text-white text-sm md:text-3xl">
